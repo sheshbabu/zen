@@ -12,3 +12,7 @@ watch:
 test:
 	go test --tags "fts5" ./...
 	node --test 'commons/**/*.test.js' 'features/**/*.test.js'
+
+lint:
+	go mod tidy -diff
+	go vet --tags "fts5" ./...
