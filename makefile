@@ -15,4 +15,6 @@ test:
 
 lint:
 	go mod tidy -diff
-	go vet --tags "fts5" ./...
+	golangci-lint run ./...
+	eslint index.js commons features
+	stylelint 'assets/**/*.css' 'commons/**/*.css' 'features/**/*.css'

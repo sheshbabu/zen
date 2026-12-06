@@ -1,0 +1,26 @@
+version: "2"
+
+run:
+  build-tags:
+    - fts5
+
+linters:
+  disable:
+    - ineffassign
+  settings:
+    errcheck:
+      exclude-functions:
+        - (*database/sql.Tx).Rollback
+        - (net/http.ResponseWriter).Write
+        - (*encoding/json.Encoder).Encode
+        - io/fs.WalkDir
+        - os.Create
+        - (*os.File).Seek
+        - zen/commons/sqlite.NewDB
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      - linters:
+          - staticcheck
+        text: ST1005|SA5001|QF1012|QF1003

@@ -1,0 +1,22 @@
+{
+    "ignoreFiles": ["assets/bundle.css", "assets/github.min.css", "assets/reset.css"],
+    "rules": {
+        "declaration-no-important": [true, { "message": "Don't use !important. Raise the selector's specificity by nesting it under its parent instead." }],
+        "selector-max-id": [0, { "message": "Style with a class, not an ID selector." }],
+        "unit-disallowed-list": [["rem", "em"], { "message": "Use px or a token. rem and em only belong in assets/index.css." }],
+        "media-feature-name-disallowed-list": [["prefers-color-scheme"], { "message": "Themes live in assets/index.css as light-dark() tokens." }],
+        "property-disallowed-list": [["font-size"], { "message": "Set text size with the font shorthand and a token, like font: var(--sm)." }],
+        "declaration-property-value-allowed-list": [{ "z-index": ["/^var\\(--z-/"] }, { "message": "Use a z-index layer token, like var(--z-modal)." }],
+        "selector-class-pattern": ["^[a-z][a-z0-9]*(-[a-z0-9]+)*$", { "message": "Class names are flat kebab-case, prefixed with the root class, not BEM." }]
+    },
+    "overrides": [
+        {
+            "files": ["assets/index.css"],
+            "rules": {
+                "unit-disallowed-list": null,
+                "media-feature-name-disallowed-list": null,
+                "property-disallowed-list": null
+            }
+        }
+    ]
+}
