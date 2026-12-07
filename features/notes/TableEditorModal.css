@@ -27,6 +27,20 @@
             padding: 0;
             width: 1%;
             min-width: 120px;
+            color: var(--text-primary);
+            transition: background-color var(--transition-fast) ease;
+
+            &.is-selected {
+                outline: 1px solid var(--blue-500);
+                outline-offset: -2px;
+                background-color: rgb(from var(--blue-500) r g b / 0.08);
+            }
+
+            &.is-removing {
+                outline-color: var(--red-500);
+                color: var(--red-500);
+                background-color: rgb(from var(--red-500) r g b / 0.08);
+            }
         }
 
         th {
@@ -44,12 +58,8 @@
             width: 100%;
             padding: var(--spacing-2);
             font: var(--p1);
-            color: var(--text-primary);
+            color: inherit;
             background-color: transparent;
-
-            &:focus {
-                background-color: var(--bg-secondary);
-            }
         }
     }
 
